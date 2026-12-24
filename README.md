@@ -132,18 +132,10 @@ InsightRetail-India/
 
 Update this structure to match the files actually included in the repository.
 
-## 11. Notes Before Publishing
-
-Complete or verify the following from the final implementation:
-
-- Exact names of the six dimension tables.
-- Source dataset details and data dictionary.
-- NLP model, preprocessing and evaluation results.
-- Logistic Regression target label, model features and evaluation metrics.
-- Actual notebook names, storage paths and job schedule.
-- Final Power BI measures and connection configuration.
 
 **Project:** AI-Powered Customer Voice Intelligence and Business Decision Platform  
 **Organization:** InsightRetail India  
-**Programme:** M.Sc. Data Science
+**Programme:** M.Sc. Data Science 
+** University: chandigarh university (CU) <img width="265" height="420" alt="image" src="https://github.com/user-attachments/assets/539e2f37-d2b5-4a19-b748-5bed98e897c3" />
+
 
