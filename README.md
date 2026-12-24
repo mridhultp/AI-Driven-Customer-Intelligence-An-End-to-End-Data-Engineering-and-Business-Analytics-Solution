@@ -1,5 +1,5 @@
-[README.md](https://github.com/user-attachments/files/36816549/README.md)# InsightRetail India
-## AI-Powered Customer Voice Intelligence and Business Decision Platform
+
+## AI-Driven Customer Intelligence: An End-to-End Data Engineering and Business Analytics Solution
 
 **M.Sc. Data Science Project**
 
