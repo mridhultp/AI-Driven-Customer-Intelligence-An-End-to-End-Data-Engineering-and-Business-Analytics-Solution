@@ -141,7 +141,7 @@ Update this structure to match the files actually included in the repository.
 <p align="center">
   <img src="https://github.com/user-attachments/assets/5d14d296-9ad3-45dc-a0e4-d78664b81047"
        alt="InsightRetail India Project"
-       width="800">
+       width="200">
 </p>
 
 
