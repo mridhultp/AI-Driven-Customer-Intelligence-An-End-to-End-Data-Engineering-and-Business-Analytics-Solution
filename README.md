@@ -113,8 +113,6 @@ The platform helps business users:
 
 ## 10. Repository Contents
 
-A suggested repository structure:
-
 ```text
 InsightRetail-India/
 ├── README.md
