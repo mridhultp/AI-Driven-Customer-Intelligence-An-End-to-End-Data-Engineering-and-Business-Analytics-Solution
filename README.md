@@ -137,7 +137,12 @@ Update this structure to match the files actually included in the repository.
 **Organization:** InsightRetail India  
 **Programme:** M.Sc. Data Science 
 ** University: chandigarh university (CU)
-<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/5d14d296-9ad3-45dc-a0e4-d78664b81047" />
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/5d14d296-9ad3-45dc-a0e4-d78664b81047"
+       alt="InsightRetail India Project"
+       width="800">
+</p>
 
 
 
