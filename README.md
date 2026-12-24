@@ -26,7 +26,7 @@ InsightRetail India brings these data points together through a data engineering
 | Component | Technology |
 |---|---|
 | Storage | Databricks-managed storage provided with the Free Edition workspace |
-| Data engineering | Azure Databricks, PySpark |
+| Data engineering |  Databricks, PySpark |
 | Data storage | Delta Lake |
 | Ingestion | Databricks Auto Loader (`cloudFiles`) |
 | Change processing | Delta Change Data Feed (CDF) |
