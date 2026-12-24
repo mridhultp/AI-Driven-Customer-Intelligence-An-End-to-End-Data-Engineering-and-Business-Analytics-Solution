@@ -1,0 +1,181 @@
+<mxfile host="Electron" agent="Gemini Notebook">
+  <diagram id="customer-intelligence-pipeline" name="Customer Intelligence Pipeline Architecture">
+    <mxGraphModel dx="1802" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="text;html=1;strokeColor=none;fillColor=#1E293B;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontColor=#FFFFFF;fontStyle=1;fontSize=18;" value="&lt;b&gt;Architecting an Automated Customer Intelligence Pipeline&lt;/b&gt;&lt;br/&gt;&lt;span style=&#39;font-size:13px;font-weight:normal;&#39;&gt;End-to-End Databricks Medallion Architecture | NLP-ML Sentiment Engine | Gold Star Schema | Power BI Dashboards&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="1720" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EA580C;fontColor=#1E293B;fontSize=12;fontStyle=1;" value="&lt;b&gt;Multi-Channel Data Sources&lt;/b&gt;&lt;br/&gt;&lt;hr/&gt;• Client Data Set (2,400 Records)&lt;br/&gt;• Surveys, Web Reviews &amp; Support Tickets&lt;br/&gt;• E-Commerce Transactions &amp; CSAT Scores&lt;br/&gt;• Format: CSV / JSON in ADLS Gen2" vertex="1">
+          <mxGeometry height="130" width="240" x="40" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#F97316;fontColor=#9A3412;fontStyle=1;fontSize=14;startSize=30;rounded=1;" value="PHASE 1A: Bronze Layer (Raw Ingestion)" vertex="1">
+          <mxGeometry height="330" width="250" x="310" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EA580C;fontColor=#1E293B;fontSize=12;fontStyle=1;" value="&lt;b&gt;Auto Loader / PySpark Ingestion&lt;/b&gt;&lt;br/&gt;Incremental schema enforcement &amp; audit logging" vertex="1">
+          <mxGeometry height="60" width="210" x="20" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EA580C;fontColor=#1E293B;fontSize=12;fontStyle=1;" value="&lt;b&gt;Delta Table: bronze_customer_feedback&lt;/b&gt;&lt;br/&gt;Raw, immutable append-only storage" vertex="1">
+          <mxGeometry height="60" width="210" x="20" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EA580C;fontColor=#1E293B;fontSize=12;fontStyle=1;" value="&lt;b&gt;Raw Attributes Preserved&lt;/b&gt;&lt;br/&gt;Feedback_ID, Customer_ID, Text, CSAT, Revenue, Region, Channel" vertex="1">
+          <mxGeometry height="70" width="210" x="20" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#F0FDFA;strokeColor=#0D9488;fontColor=#115E59;fontStyle=1;fontSize=14;startSize=30;rounded=1;" value="PHASE 1B: Silver Layer (Data Cleaning &amp; Quality)" vertex="1">
+          <mxGeometry height="330" width="270" x="590" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="8" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0D9488;fontColor=#1E293B;fontSize=12;fontStyle=0;" value="&lt;b&gt;Primary Key Deduplication&lt;/b&gt;&lt;br/&gt;Unique constraint check on Feedback_ID" vertex="1">
+          <mxGeometry height="50" width="230" x="20" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="8" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0D9488;fontColor=#1E293B;fontSize=12;fontStyle=0;" value="&lt;b&gt;Imputation &amp; Boundary Constraints&lt;/b&gt;&lt;br/&gt;CSAT &amp; Rating enforced between 1.0 - 5.0" vertex="1">
+          <mxGeometry height="50" width="230" x="20" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="8" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0D9488;fontColor=#1E293B;fontSize=12;fontStyle=0;" value="&lt;b&gt;Standardisation &amp; Cleaning&lt;/b&gt;&lt;br/&gt;Categorical normalization across Regions &amp; Channels" vertex="1">
+          <mxGeometry height="50" width="230" x="20" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="8" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0D9488;fontColor=#1E293B;fontSize=12;fontStyle=0;" value="&lt;b&gt;Delta Table: silver_cleaned_feedback&lt;/b&gt;&lt;br/&gt;Denormalised DataFrame ready for ML" vertex="1">
+          <mxGeometry height="50" width="230" x="20" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#16A34A;fontColor=#166534;fontStyle=1;fontSize=14;startSize=30;rounded=1;" value="PHASE 2: NLP &amp; Machine Learning Engine (PySpark / Scikit-Learn)" vertex="1">
+          <mxGeometry height="330" width="540" x="890" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="13" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16A34A;fontColor=#1E293B;fontSize=12;fontStyle=0;" value="&lt;b&gt;Text Preprocessing Pipeline&lt;/b&gt;&lt;br/&gt;• Lowercasing &amp; Punctuation Removal&lt;br/&gt;• Tokenization &amp; Stop-word Stripping&lt;br/&gt;• Lemmatization (Root Word Reduction)" vertex="1">
+          <mxGeometry height="120" width="240" x="20" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="13" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16A34A;fontColor=#1E293B;fontSize=12;fontStyle=0;" value="&lt;b&gt;Feature Vectorisation&lt;/b&gt;&lt;br/&gt;TF-IDF Matrix Generation&lt;br/&gt;(ngram_range = 1, 2)" vertex="1">
+          <mxGeometry height="110" width="240" x="20" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="13" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16A34A;fontColor=#1E293B;fontSize=12;fontStyle=0;" value="&lt;b&gt;Supervised Sentiment Model&lt;/b&gt;&lt;br/&gt;• Logistic Regression Classifier&lt;br/&gt;• Output: Positive, Neutral, Negative&lt;br/&gt;• Evaluation: 100% Accuracy / F1-Score" vertex="1">
+          <mxGeometry height="120" width="240" x="280" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="13" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#16A34A;fontColor=#1E293B;fontSize=12;fontStyle=0;" value="&lt;b&gt;Unsupervised Customer Clustering&lt;/b&gt;&lt;br/&gt;• K-Means on Revenue, Orders &amp; CSAT&lt;br/&gt;• Cluster 0: High-Value At-Risk (CSAT 3.37)&lt;br/&gt;• Cluster 1: Budget | Cluster 2: Mid-Tier" vertex="1">
+          <mxGeometry height="110" width="240" x="280" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="42" edge="1" parent="13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4A5568;startArrow=block;startFill=0;endArrow=oval;endFill=0;" value="TF-IDF Matrix">
+          <mxGeometry relative="1" x="-0.5844" y="13" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="310" y="202.5288235294117" as="sourcePoint" />
+            <mxPoint x="450.05999999999995" y="150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="18" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#FEFCE8;strokeColor=#CA8A04;fontColor=#854D0E;fontStyle=1;fontSize=14;startSize=30;rounded=1;" value="PHASE 3: Gold Layer Data Warehouse (Star Schema)" vertex="1">
+          <mxGeometry height="360" width="820" x="40" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="18" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CA8A04;fontColor=#1E293B;fontSize=12;fontStyle=0;" value="&lt;b&gt;FACT TABLE: fact_customer_feedback&lt;/b&gt;&lt;br/&gt;&lt;hr/&gt;• Feedback_ID (PK)&lt;br/&gt;• Customer_ID (FK) | Channel_ID (FK)&lt;br/&gt;• Region_ID (FK) | Product_Cat_ID (FK)&lt;br/&gt;• Issue_Cat_ID (FK) | Source_ID (FK)&lt;br/&gt;• CSAT_Score | Customer_Revenue_INR&lt;br/&gt;• Resolution_Time_Hours | Repeat_Purchase_Flag&lt;br/&gt;• &lt;b&gt;Predicted_Sentiment&lt;/b&gt; (ML Output)&lt;br/&gt;• &lt;b&gt;Customer_Cluster_ID&lt;/b&gt; (K-Means)" vertex="1">
+          <mxGeometry height="270" width="260" x="280" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="18" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CA8A04;fontColor=#1E293B;fontSize=12;fontStyle=0;" value="&lt;b&gt;dim_customer&lt;/b&gt;&lt;br/&gt;Customer_ID, Name, Segment" vertex="1">
+          <mxGeometry height="45" width="220" x="20" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="18" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CA8A04;fontColor=#1E293B;fontSize=12;fontStyle=0;" value="&lt;b&gt;dim_channel&lt;/b&gt;&lt;br/&gt;Channel_ID, Channel_Name" vertex="1">
+          <mxGeometry height="45" width="220" x="20" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="18" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CA8A04;fontColor=#1E293B;fontSize=12;fontStyle=0;" value="&lt;b&gt;dim_region&lt;/b&gt;&lt;br/&gt;Region_ID, Region_Name" vertex="1">
+          <mxGeometry height="45" width="220" x="20" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="18" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CA8A04;fontColor=#1E293B;fontSize=12;fontStyle=0;" value="&lt;b&gt;dim_product_category&lt;/b&gt;&lt;br/&gt;Category_ID, Category_Name" vertex="1">
+          <mxGeometry height="45" width="220" x="580" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="24" parent="18" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CA8A04;fontColor=#1E293B;fontSize=12;fontStyle=0;" value="&lt;b&gt;dim_issue_category&lt;/b&gt;&lt;br/&gt;Issue_ID, Issue_Type" vertex="1">
+          <mxGeometry height="45" width="220" x="580" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="25" parent="18" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CA8A04;fontColor=#1E293B;fontSize=12;fontStyle=0;" value="&lt;b&gt;dim_feedback_source&lt;/b&gt;&lt;br/&gt;Source_ID, Source_Name" vertex="1">
+          <mxGeometry height="45" width="220" x="580" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="26" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;fontColor=#991B1B;fontStyle=1;fontSize=14;startSize=30;rounded=1;" value="PHASE 4: Commercial Risk &amp; Financial Analytics Model" vertex="1">
+          <mxGeometry height="360" width="540" x="890" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="27" parent="26" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DC2626;fontColor=#1E293B;fontSize=12;fontStyle=0;" value="&lt;b&gt;Portfolio CSAT Index&lt;/b&gt;&lt;br/&gt;3.46 / 5.0 Average CSAT&lt;br/&gt;Total Portfolio Revenue: INR 15.12M" vertex="1">
+          <mxGeometry height="80" width="240" x="20" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="28" parent="26" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DC2626;fontColor=#1E293B;fontSize=12;fontStyle=0;" value="&lt;b&gt;Revenue at Risk&lt;/b&gt;&lt;br/&gt;&lt;b&gt;INR 3,703,115.01&lt;/b&gt; (24.48%)&lt;br/&gt;Driven by negative customer sentiment" vertex="1">
+          <mxGeometry height="80" width="240" x="280" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="29" parent="26" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DC2626;fontColor=#1E293B;fontSize=12;fontStyle=0;" value="&lt;b&gt;Support SLA Bottleneck Analysis&lt;/b&gt;&lt;br/&gt;Resolution Delays &gt; 15 Hours cause&lt;br/&gt;&lt;b&gt;INR 2.72M (73.5%)&lt;/b&gt; of Total Revenue at Risk" vertex="1">
+          <mxGeometry height="80" width="500" x="20" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="30" parent="26" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DC2626;fontColor=#1E293B;fontSize=12;fontStyle=0;" value="&lt;b&gt;Repeat Purchase Retention Impact&lt;/b&gt;&lt;br/&gt;Positive Sentiment: &lt;b&gt;72.04%&lt;/b&gt; Repeat Purchase&lt;br/&gt;Negative Sentiment: Drops to &lt;b&gt;28.25%&lt;/b&gt;" vertex="1">
+          <mxGeometry height="80" width="500" x="20" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="31" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;fontColor=#1E40AF;fontStyle=1;fontSize=14;startSize=30;rounded=1;" value="PHASE 5: Power BI Executive Decision Dashboard" vertex="1">
+          <mxGeometry height="730" width="300" x="1460" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="32" parent="31" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;fontColor=#1E293B;fontSize=12;fontStyle=0;" value="&lt;b&gt;DirectQuery / Delta Sync&lt;/b&gt;&lt;br/&gt;Live connection to Gold Star Schema tables" vertex="1">
+          <mxGeometry height="60" width="260" x="20" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="33" parent="31" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;fontColor=#1E293B;fontSize=12;fontStyle=0;" value="&lt;b&gt;Voice of Customer (VoC) Cards&lt;/b&gt;&lt;br/&gt;CSAT, Net Sentiment Score, Total Revenue at Risk" vertex="1">
+          <mxGeometry height="80" width="260" x="20" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="34" parent="31" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;fontColor=#1E293B;fontSize=12;fontStyle=0;" value="&lt;b&gt;Cluster 0 High-Value Heatmap&lt;/b&gt;&lt;br/&gt;VIP At-Risk customer spend profiling" vertex="1">
+          <mxGeometry height="80" width="260" x="20" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="35" parent="31" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;fontColor=#1E293B;fontSize=12;fontStyle=0;" value="&lt;b&gt;SLA Bottleneck Tracker&lt;/b&gt;&lt;br/&gt;Support resolution delays (&gt;15 hrs) by Channel" vertex="1">
+          <mxGeometry height="80" width="260" x="20" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="36" parent="31" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;fontColor=#1E293B;fontSize=12;fontStyle=0;" value="&lt;b&gt;Automated SLA Alerts&lt;/b&gt;&lt;br/&gt;Threshold triggers for support escalation (&lt;8 hrs)" vertex="1">
+          <mxGeometry height="80" width="260" x="20" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="37" parent="31" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;fontColor=#1E293B;fontSize=12;fontStyle=0;" value="&lt;b&gt;Executive Decision Support&lt;/b&gt;&lt;br/&gt;Prioritized retention campaigns for Cluster 0" vertex="1">
+          <mxGeometry height="80" width="260" x="20" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="38" edge="1" parent="1" source="3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4A5568;" target="4" value="CSV / Ingestion">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="39" edge="1" parent="1" source="4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4A5568;" target="8" value="Clean &amp; Validate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="40" edge="1" parent="1" source="8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4A5568;" target="13" value="Denormalised Text">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="41" edge="1" parent="1" source="14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4A5568;" target="15" value="Tokens">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="43" edge="1" parent="1" source="15" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4A5568;" target="17" value="Features">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="44" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4A5568;" target="18" value="Enriched ML Outputs">
+          <mxGeometry relative="1" x="0.938" y="120" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="870" y="450" as="sourcePoint" />
+            <mxPoint x="469.9988235294117" y="654.94" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="45" edge="1" parent="1" source="20" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#CA8A04;strokeWidth=1;" target="19" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="46" edge="1" parent="1" source="21" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#CA8A04;strokeWidth=1;" target="19" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="47" edge="1" parent="1" source="22" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#CA8A04;strokeWidth=1;" target="19" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="48" edge="1" parent="1" source="23" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#CA8A04;strokeWidth=1;" target="19" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="49" edge="1" parent="1" source="24" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#CA8A04;strokeWidth=1;" target="19" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="50" edge="1" parent="1" source="25" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#CA8A04;strokeWidth=1;" target="19" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="51" edge="1" parent="1" source="18" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4A5568;" target="26" value="Fact Aggregation">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="52" edge="1" parent="1" source="18" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4A5568;" target="31" value="Gold Star Schema">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="53" edge="1" parent="1" source="26" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4A5568;" target="31" value="KPI &amp; Risk Metrics">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="y73eD9wdGizsIUFys7Iv-55" edge="1" parent="1" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4A5568;" value="Enriched ML Outputs">
+          <mxGeometry relative="1" x="0.938" y="120" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="880" y="265" as="sourcePoint" />
+            <mxPoint x="870" y="450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
