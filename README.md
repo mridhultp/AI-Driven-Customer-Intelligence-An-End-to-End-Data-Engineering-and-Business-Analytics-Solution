@@ -136,6 +136,8 @@ Update this structure to match the files actually included in the repository.
 **Project:** AI-Powered Customer Voice Intelligence and Business Decision Platform  
 **Organization:** InsightRetail India  
 **Programme:** M.Sc. Data Science 
-** University: chandigarh university (CU) <img width="265" height="420" alt="image" src="https://github.com/user-attachments/assets/539e2f37-d2b5-4a19-b748-5bed98e897c3" />
+** University: chandigarh university (CU)
+<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/5d14d296-9ad3-45dc-a0e4-d78664b81047" />
+
 
 
