@@ -1,0 +1,21 @@
+Feedback_ID,Customer_ID,Region,Channel,Product_Category,Issue_Category,Rating,Feedback_Text,Customer_Revenue_INR,Order_Count,Repeat_Purchase_Flag,Resolution_Time_Hours,CSAT_Score,Feedback_Source
+FB-02467,C-00796,South,App,Electronics,Delivery Delay,2,"The order arrived two days late, and the tracking updates were not helpful.",12450.75,4,1,18.5,2.1,Email
+FB-02468,C-00669,West,Web,Grocery,Product Quality,5,The groceries were fresh and well packed. I am very happy with the quality.,3420.5,9,1,2.4,4.8,Review
+FB-02469,C-00418,North,Marketplace,Fashion,Refund Delay,1,My refund has been pending for a week despite several follow-ups.,7890.0,3,0,42.0,1.2,Chat
+FB-02470,C-00306,East,Store,Beauty,Customer Support,4,The store support team was polite and resolved my query quickly.,2150.25,6,1,3.2,4.2,Survey
+FB-02471,C-01200,Central,App,Home,App Experience,2,The app kept crashing while I was trying to complete my purchase.,15670.8,5,1,8.7,2.0,Social
+FB-02472,C-00930,South,Web,Electronics,Pricing,3,"The product was good, but I found the same item at a lower price elsewhere.",18999.0,2,0,6.5,3.1,Review
+FB-02473,C-00542,West,Marketplace,Grocery,Packaging,5,Everything arrived securely packed and all items were in excellent condition.,2675.4,11,1,1.8,4.9,Email
+FB-02474,C-00881,North,App,Fashion,Product Availability,2,"The size I wanted was unavailable for several days, so I had to wait.",5320.0,4,0,12.6,2.3,Chat
+FB-02475,C-00217,East,Store,Electronics,Product Quality,5,The headphones work perfectly and the in-store buying experience was smooth.,8999.0,7,1,2.0,4.7,Survey
+FB-02476,C-01015,Central,Web,Beauty,Delivery Delay,1,My skincare order was delivered much later than the promised date.,1640.9,2,0,30.4,1.4,Social
+FB-02477,C-01108,South,Marketplace,Home,Customer Support,3,"The support agent answered my question, although the resolution took longer than expected.",11250.0,8,1,9.3,3.2,Chat
+FB-02478,C-00193,West,App,Grocery,Pricing,4,The discounts were useful and the final bill was reasonable.,2980.65,10,1,2.7,4.1,Review
+FB-02479,C-00604,North,Web,Fashion,Refund Delay,1,"I returned the shoes, but the refund has still not reached my account.",6450.0,3,0,36.8,1.3,Email
+FB-02480,C-00972,East,Marketplace,Electronics,Product Availability,4,The item was back in stock quickly and the ordering process was easy.,14300.0,5,1,4.1,4.0,Survey
+FB-02481,C-00455,Central,Store,Grocery,Packaging,2,One of the grocery packets was damaged when I received the order.,1875.3,6,0,5.8,2.2,Social
+FB-02482,C-00731,South,App,Beauty,App Experience,5,The app is easy to navigate and checkout was fast and convenient.,3299.99,12,1,1.5,4.9,Review
+FB-02483,C-00286,West,Web,Home,Delivery Delay,3,"The furniture arrived a little late, but the delivery team handled it carefully.",22400.0,2,0,14.2,3.3,Email
+FB-02484,C-01062,North,Marketplace,Fashion,Product Quality,1,The fabric quality was disappointing and did not match the product description.,4199.0,4,0,7.6,1.5,Chat
+FB-02485,C-00519,East,Store,Electronics,Customer Support,4,The staff explained the product features clearly and helped me choose the right model.,27500.0,9,1,2.9,4.4,Survey
+FB-02486,C-00803,Central,App,Grocery,Pricing,3,"The prices were acceptable, but delivery charges made the order slightly expensive.",2350.75,7,1,4.8,3.0,Social
